@@ -1,6 +1,7 @@
 <script setup>
-import { RouterLink, RouterView } from 'vue-router'
+import { RouterLink, RouterView, useRoute } from 'vue-router'
 import { ref, onMounted, onUnmounted } from 'vue'
+const route = useRoute()
 const scrolled = ref(false)
 
 const handleScroll = () => {
@@ -17,7 +18,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <nav :class="{ scrolled: scrolled }">
+  <nav v-if="!route.meta.hideNav" :class="{ scrolled: scrolled }">
     <figure>
       <RouterLink class="link" to="/">
         <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 241.55 275.42">

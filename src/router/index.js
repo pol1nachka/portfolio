@@ -23,6 +23,12 @@ const router = createRouter({
       name: 'ProjectView',
       component: () => import('../views/ProjectView.vue'),
     },
+    {
+      path: '/show-cases/sisu',
+      name: 'showcase-sisu',
+      meta: { hideNav: true },
+      component: () => import('../views/show-cases/SisuView.vue'),
+    },
   ],
 })
 
