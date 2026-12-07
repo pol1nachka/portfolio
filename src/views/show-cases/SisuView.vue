@@ -1,5 +1,23 @@
 <script setup>
 import { ref, computed, reactive, onMounted, onUnmounted } from 'vue'
+import logoImg from '@/assets/sisu/images/logo.png'
+import oldLogoImg from '@/assets/sisu/images/image 12.png'
+import ytBannerImg from '@/assets/sisu/images/banner for web PS.jpg'
+import webPreviewImg from '@/assets/sisu/images/web.png'
+import logo1Img from '@/assets/sisu/images/Logo 1.png'
+import logo2Img from '@/assets/sisu/images/Logo 2.png'
+import logo3Img from '@/assets/sisu/images/Logo 3.png'
+import logo4Img from '@/assets/sisu/images/Logo 4.png'
+import logo5Img from '@/assets/sisu/images/Logo 5.png'
+import homepageImg from '@/assets/sisu/images/homepage.png'
+import profileImg from '@/assets/sisu/images/profile.png'
+import runSegmentImg from '@/assets/sisu/images/run_Segment.png'
+import cameraImg from '@/assets/sisu/images/camera.png'
+import explorePageImg from '@/assets/sisu/images/EXPLORE PAGE.png'
+import logoAnimVideo from '@/assets/sisu/videos/logo animation.mp4'
+import profileVideo from '@/assets/sisu/videos/profile.mp4'
+import runVideo from '@/assets/sisu/videos/run.mp4'
+import statsVideo from '@/assets/sisu/videos/stats_nozoom.mp4'
 
 const project = reactive({
   nav: {
@@ -22,22 +40,17 @@ const project = reactive({
       'We started our journey when we were provided our two main goals for our project. First, we need our project to simplify for the user. Next we need to build our project around Building a respectful and supportive community In that case, a fitness app felt like the obvious choice. For beginners it is complicated so, why not help each other out?',
   },
   images: {
-    logo: '/sisu-assets/images/logo.png',
-    old: '/sisu-assets/images/image 12.png',
-    yt: '/sisu-assets/images/banner for web PS.jpg',
-    web: '/sisu-assets/images/web.png',
+    logo: logoImg,
+    old: oldLogoImg,
+    yt: ytBannerImg,
+    web: webPreviewImg,
   },
   arrows: {
     left: '<',
     right: '>',
   },
   videos: {
-    animations: [
-      '/sisu-assets/videos/logo animation.mp4',
-      '/sisu-assets/videos/profile.mp4',
-      '/sisu-assets/videos/run.mp4',
-      '/sisu-assets/videos/stats_nozoom.mp4',
-    ],
+    animations: [logoAnimVideo, profileVideo, runVideo, statsVideo],
   },
   process: {
     title: 'DESIGN PROCESS',
@@ -138,11 +151,11 @@ const project = reactive({
     desal: 'Responsible for building the "About us" page.',
   },
   logos: [
-    { src: '/sisu-assets/images/Logo 1.png', alt: 'Logo 1' },
-    { src: '/sisu-assets/images/Logo 2.png', alt: 'Logo 2' },
-    { src: '/sisu-assets/images/Logo 3.png', alt: 'Logo 3' },
-    { src: '/sisu-assets/images/Logo 4.png', alt: 'Logo 4' },
-    { src: '/sisu-assets/images/Logo 5.png', alt: 'Logo 5' },
+    { src: logo1Img, alt: 'Logo 1' },
+    { src: logo2Img, alt: 'Logo 2' },
+    { src: logo3Img, alt: 'Logo 3' },
+    { src: logo4Img, alt: 'Logo 4' },
+    { src: logo5Img, alt: 'Logo 5' },
   ],
 })
 
@@ -177,35 +190,36 @@ onUnmounted(() => {
 
 const images = ref([
   {
-    src: '/sisu-assets/images/homepage.png',
+    src: homepageImg,
     title: 'SISU',
     topic: 'YOUR HOMEPAGE',
     description:
       "As you open your app, the user will be greeted by their stats including the calories, carbs, protein and fat you've consumed throughtout their day. At the bottom, the user will also see the amount of steps and water intake. This allows easy tracking for the user to simplify their diet journey.",
   },
   {
-    src: '/sisu-assets/images/profile.png',
+    src: profileImg,
     title: 'SISU',
     topic: 'PROFILE PAGE',
     description:
       'In the profile segment of the app, the user is able to look at their uploaded posts and the achievements they shared. They can also look at the follower and following count, make new posts and message others.',
   },
   {
-    src: '/sisu-assets/images/run_Segment.png',
+    src: runSegmentImg,
     title: 'SISU',
     topic: 'RUN PAGE',
     description:
       'If the user desires to start a run, it happens here. Thanks to a geo tracker and a chrono system, the user can easily track and save their statistics.',
   },
   {
-    src: '/sisu-assets/images/camera.png',
+    src: cameraImg,
+    isCamera: true,
     title: 'SISU',
     topic: 'CAMERA TRACKING',
     description:
       'Take a picture! The camera will process the food and add it to the database and showcase the users stats in the homepage. Very easy and simple to incorporate data.',
   },
   {
-    src: '/sisu-assets/images/EXPLORE PAGE.png',
+    src: explorePageImg,
     title: 'SISU',
     topic: 'EXPLORE PAGE',
     description:
@@ -348,7 +362,7 @@ const getPositionClass = (index) => {
           v-for="(img, index) in images"
           :key="index"
           class="item"
-          :class="getPositionClass(index)"
+          :class="[getPositionClass(index), { 'camera-item': img.isCamera }]"
         >
           <img :src="img.src" alt="Carousel Image" />
           <div class="intro">
@@ -750,7 +764,7 @@ p {
   pointer-events: none;
 }
 
-.carousel .list .item img[src='/sisu-assets/images/camera.png'] {
+.carousel .list .item.camera-item img {
   top: 5%;
   width: 60%;
 }
@@ -1354,7 +1368,7 @@ section {
     object-fit: contain;
     position: static;
   }
-  .carousel .list .item img[src='/sisu-assets/images/camera.png'] {
+  .carousel .list .item.camera-item img {
     top: 20%;
     width: 80%;
   }
